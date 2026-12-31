@@ -6,6 +6,20 @@ from numpy.testing import assert_array_equal
 import babypandas.bpd as bpd
 import pandas as pd
 
+
+def test_iteration_uses_values_not_index():
+    values = bpd.Series(data=["red", "blue"], index=[8, 4])
+    assert list(values) == ["red", "blue"]
+    assert "blue" in values
+    assert 8 not in values
+
+
+def test_numpy_mean():
+    values = bpd.DataFrame().assign(x=[1, 2, 3]).get("x")
+    assert np.mean(values) == values.mean() == 2
+    assert np.mean(values, dtype=np.float32).dtype == np.float32
+
+
 #########
 # Utils #
 #########

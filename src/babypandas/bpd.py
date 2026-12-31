@@ -1338,10 +1338,12 @@ class Series(object):
         f = _lift_to_pd(self._pd.count)
         return f()
 
-    def mean(self):
+    def mean(self, **kwargs):
         """
         Return the mean of the values for the requested axis.
         """
+        if kwargs:
+            return np.mean(np.asarray(self), **kwargs)
         f = _lift_to_pd(self._pd.mean)
         return f()
 
@@ -1463,6 +1465,9 @@ class Series(object):
     # othe dunder methods
     def __len__(self):
         return self._pd.__len__()
+
+    def __iter__(self):
+        return iter(self._pd)
 
     def __invert__(self):
         """unary inversion, ~ operator"""
